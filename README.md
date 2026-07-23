@@ -8,9 +8,9 @@ Pantalla de confección para pizzeros: cola de cocina y armado de pedidos ingred
 
 Parte del sistema [BoRR Pizzería](https://github.com/BoRR-Pizzeria). La arquitectura, los flujos de negocio y las decisiones viven en la [documentación de la organización](https://github.com/BoRR-Pizzeria/.github/blob/main/docs/README.md).
 
-- Es un cliente tonto: muestra la cola y pide transiciones de estado vía su BFF ([bff-pizzeros](https://github.com/BoRR-Pizzeria/bff-pizzeros)); nunca habla con Supabase directo ([ADR-0003](https://github.com/BoRR-Pizzeria/.github/blob/main/docs/adr/0003-un-bff-por-aplicacion.md)).
-- Plataforma web; un firmware para pantalla dedicada (`front-pizzeros-esp32`) queda como plataforma futura.
-- Stack previsto: Cloudflare Pages (framework por definir).
+- Es un cliente tonto: muestra la cola y pide transiciones de estado. **Desde [ADR-0007](https://github.com/BoRR-Pizzeria/.github/blob/main/docs/adr/0007-cluster-local-de-cocina-pizzeros.md), habla con el [cluster local](https://github.com/BoRR-Pizzeria/cluster-pizzeros)**, que lo hostea y sincroniza con el cloud; ya no habla con `bff-pizzeros` ni con Supabase directo.
+- **Deploy: self-hosted por el cluster** (ya no Cloudflare Pages). El código del front vive acá; el hosting lo provee el cluster.
+- Plataforma web; corre en el nodo de confección del cluster.
 
 ## Licencia
 
